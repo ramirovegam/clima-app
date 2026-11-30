@@ -1,3 +1,91 @@
-<h1>Aplicación del clima</h1>
+<section class="home">
+  <div class="hero">
+    <p class="hero__label">OpenWeatherMap</p>
 
-<p>Consulta el clima actual de cualquier ciudad.</p>
+    <h1>Aplicación del clima</h1>
+
+    <p class="hero__description">
+      Consulta la temperatura, humedad y velocidad
+      del viento de cualquier ciudad.
+    </p>
+  </div>
+
+  <mat-card class="search-card">
+    <mat-card-content>
+      <form
+        class="weather-form"
+        (ngSubmit)="searchWeather()"
+      >
+        <mat-form-field appearance="outline">
+          <mat-label>Ciudad</mat-label>
+
+          <input
+            matInput
+            name="city"
+            [(ngModel)]="city"
+            placeholder="Ejemplo: Toluca"
+            autocomplete="off"
+            required
+          >
+
+          <mat-icon matSuffix>location_city</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field
+          class="country-field"
+          appearance="outline"
+        >
+          <mat-label>País</mat-label>
+
+          <input
+            matInput
+            name="country"
+            [(ngModel)]="country"
+            placeholder="MX"
+            maxlength="2"
+            autocomplete="off"
+          >
+        </mat-form-field>
+
+        <button
+          mat-flat-button
+          class="search-button"
+          type="submit"
+          [disabled]="loading"
+        >
+          <mat-icon>search</mat-icon>
+
+          <span>
+            {{ loading ? 'Consultando...' : 'Consultar clima' }}
+          </span>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (loading) {
+    <div
+      class="loading"
+      aria-live="polite"
+    >
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Consultando el clima...</p>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div
+      class="error-message"
+      role="alert"
+    >
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  @if (weather && !loading) {
+    <app-weather-card
+      [weather]="weather"
+    ></app-weather-card>
+  }
+</section>

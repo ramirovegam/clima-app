@@ -40,3 +40,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# OpenWeather API key
+src/environments/environment.ts

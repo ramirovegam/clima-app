@@ -4,7 +4,8 @@ import { HomeComponent } from './pages/home/home.component';
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent
+    component: HomeComponent,
+    title: 'Aplicación del clima'
   },
   {
     path: '**',

@@ -1,1 +1,58 @@
-<p>weather-card works!</p>
+<mat-card class="weather-card">
+  <mat-card-content>
+    <div class="weather-header">
+      <div>
+        <p class="weather-header__label">
+          Clima actual
+        </p>
+
+        <h2>
+          {{ weather.name }},
+          {{ weather.sys.country }}
+        </h2>
+
+        <p class="description">
+          {{ weather.weather[0].description }}
+        </p>
+      </div>
+
+      <img
+        *ngIf="iconUrl"
+        class="weather-icon"
+        [src]="iconUrl"
+        [alt]="weather.weather[0].description"
+      >
+    </div>
+
+    <div class="temperature">
+      {{ weather.main.temp | number:'1.0-1' }} °C
+    </div>
+
+    <p class="feels-like">
+      Sensación térmica:
+      {{ weather.main.feels_like | number:'1.0-1' }} °C
+    </p>
+
+    <div class="weather-details">
+      <div class="detail">
+        <mat-icon aria-hidden="true">water_drop</mat-icon>
+
+        <div>
+          <span>Humedad</span>
+          <strong>{{ weather.main.humidity }} %</strong>
+        </div>
+      </div>
+
+      <div class="detail">
+        <mat-icon aria-hidden="true">air</mat-icon>
+
+        <div>
+          <span>Viento</span>
+          <strong>
+            {{ weather.wind.speed | number:'1.0-1' }} m/s
+          </strong>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
